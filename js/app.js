@@ -63,3 +63,11 @@ form.addEventListener("submit", (event) => {
   form.reset();
   mostrarMensagem(`Evento "${titulo}" cadastrado com sucesso!`);
 });
+
+function iniciar() {
+  aplicarPreferencias();
+  itens = carregarItens() || ITENS_INICIAIS;
+  renderizar(itens);
+  darBoasVindas();
+}
+iniciar();
