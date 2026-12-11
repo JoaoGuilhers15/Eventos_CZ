@@ -32,6 +32,7 @@ function criarCard(item){
 
     const titulo = createElement("h2");
     titulo.textContent = item.titulo;
+    titulo.classList("titulo");
 
     const info = document.createElement("p");
     info.textContent = `${item.local} | ${item.tipo} | ${item.vagas} vagas`;
@@ -81,4 +82,4 @@ lista.addEventListener("click", (event) => {
     
     salvarItens(itens);
     renderizar(itens);
-    });
+});
