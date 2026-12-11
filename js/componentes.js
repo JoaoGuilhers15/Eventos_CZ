@@ -1,5 +1,7 @@
-const { createElement } = require("react");
+// ---------- R03 ----------
 
+// Mostra um texto no elemento #mensagem.
+// tipo: "info", "erro" ou "sucesso" (vira a classe mensagem--erro etc.)
 function mostrarMensagem(texto, tipo="info"){
     mensagem.textContent = texto;
     mensagem.classList.remove("mensagem--sucesso");
@@ -12,6 +14,7 @@ function mostrarMensagem(texto, tipo="info"){
     }
 }
 
+// Cria um botão com data-acao
 function criarBotao(texto, acao, classe) {
     const botao = document.createElement("button");
     botao.type = "button";
@@ -21,6 +24,7 @@ function criarBotao(texto, acao, classe) {
     return botao;
 }
 
+// Monta o card de um evento.
 function criarCard(item){
     card.className = "card";
     card.dataset.id = item.id;
@@ -41,3 +45,40 @@ function criarCard(item){
     card.classList.toggle("card--marcado", item.inscrito);
     return card;
 }
+
+
+// Desenha a lista inteira a partir de um array.
+function renderizar(dados) {
+    lista.replaceChildren();
+    dados.forEach((item) => {
+        lista.append(criarCard(item));
+    });
+    aplicarFiltros();
+}
+
+// ---------- R06 ----------
+
+lista.addEventListener("click", (event) => {
+    const botao = event.target.closest("button");
+    if (!botao) return; // clicou fora de um botão
+
+    const card = botao.closest(".card");
+    if (!card) return;
+
+    const id = Number(card.dataset.id);
+    const acao = botao.dataset.acao;
+
+    if (acao === "remover") {
+        itens = itens.filter((item) => item.id !== id);
+    } else if (acao === "alternar") {
+        const alvo = itens.find((item) => item.id === id);
+        if (alvo) {
+        alvo.inscrito = !alvo.inscrito;
+        }
+    } else {
+        return;
+    }
+    
+    salvarItens(itens);
+    renderizar(itens);
+    });
