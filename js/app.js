@@ -1,17 +1,17 @@
 // R05 - busca, filtro e contador
 function aplicarFiltros() {
   const termoBusca = campoBusca.querySelector("input").value.trim().toLowerCase();
-  const categoriaBusca = filtroBusca.value;
-  const cards = lista.querySelectorAll(".card-evento");
+  // const categoriaBusca = filtroBusca.value;  // !!! DESCOMENTAR QUANDO ADICIONAR FILTROBUSCA !!!
+  const cards = listaCards.querySelectorAll(".card-evento");
   let contador = 0;
   
   cards.forEach( (card) => {
     const titulo = card.querySelector(".titulo").textContent.trim().toLowerCase();
     const tituloMatch = titulo.includes(termoBusca);
-    // const categoriaMatch = categoriaBusca === "todos" || categoriaBusca === card.dataset.tipo;
+    // const categoriaMatch = categoriaBusca === "todos" || categoriaBusca === card.dataset.tipo;  // !!! DESCOMENTAR QUANDO ADICIONAR FILTROBUSCA !!!
     
-    // const mostrar = tituloMatch && categoriaMatch;
-    const mostrar = tituloMatch;  // TEMPORARIO
+    // const mostrar = tituloMatch && categoriaMatch;  // !!! DESCOMENTAR QUANDO ADICIONAR FILTROBUSCA !!!
+    const mostrar = tituloMatch;  // !!! TEMPORARIO, REMOVER QUANDO ADICIONAR FILTROBUSCA !!!
     card.classList.toggle("oculto", !mostrar);
     if (mostrar) { contador++; }
   });
@@ -23,6 +23,9 @@ function aplicarFiltros() {
   }
   
 }
+
+campoBusca.addEventListener("input", aplicarFiltros);
+// filtroArea.addEventListener("change", aplicarFiltros);  // !!! DESCOMENTAR QUANDO ADICIONAR FILTROBUSCA !!!
 
 
 
