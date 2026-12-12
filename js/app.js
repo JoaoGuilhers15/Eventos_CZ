@@ -2,16 +2,25 @@
 function aplicarFiltros() {
   const termoBusca = campoBusca.value.trim().toLowerCase();
   const categoriaBusca = filtroBusca.value;
+<<<<<<< HEAD
   const cards = lista.querySelectorAll(".card");
   let total = 0;
 
   cards.forEach((card) => {
     const titulo = card.querySelector(".card__titulo").textContent.trim().toLowerCase();
+=======
+  const cards = listaCards.querySelectorAll(".card-evento");
+  let counter = 0;
+  
+  cards.forEach( (card) => {
+    const titulo = card.querySelector(".titulo").textContent.trim().toLowerCase();
+>>>>>>> 0dcd6af31681a55321f225924772a5a144517d13
     const tituloMatch = titulo.includes(termoBusca);
     const categoriaMatch = categoriaBusca === "todos" || categoriaBusca === card.dataset.categoria;
 
     const mostrar = tituloMatch && categoriaMatch;
     card.classList.toggle("oculto", !mostrar);
+<<<<<<< HEAD
     if (mostrar) { total++; }
   });
 
@@ -19,6 +28,15 @@ function aplicarFiltros() {
     contador.textContent = `${total} evento encontrado`;
   } else {
     contador.textContent = `${total} eventos encontrados`;
+=======
+    if (mostrar) { counter++; }
+  });
+  
+  if ( contador === 1 ) {
+    contador.textContent = `${counter} evento encontrado`;
+  } else {
+    contador.textContent = `${counter} eventos encontrados`;
+>>>>>>> 0dcd6af31681a55321f225924772a5a144517d13
   }
 }
 
@@ -76,6 +94,7 @@ form.addEventListener("submit", (event) => {
   renderizar(itens);
 
   form.reset();
+<<<<<<< HEAD
   mostrarMensagem(`Evento "${titulo}" cadastrado com sucesso!`, "sucesso");
 });
 
@@ -89,3 +108,13 @@ function iniciar() {
 }
 
 iniciar();
+=======
+  mostrarMensagem(`Evento "${titulo}" cadastrado com sucesso!`);
+});
+
+
+
+botaoTema.addEventListener("click", () => {
+  body.classList.toggle("tema-escuro");
+});
+>>>>>>> 0dcd6af31681a55321f225924772a5a144517d13
