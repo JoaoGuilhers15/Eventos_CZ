@@ -17,8 +17,7 @@ function mostrarMensagem(texto, tipo="info"){
 // Cria um botão com data-acao
 function criarBotao(texto, acao, classe) {
     const botao = document.createElement("button");
-    botao.type = "button";
-    card.classList.add("botao", classe);
+    botao.classList.add("botao", classe);
     botao.dataset.acao = acao;
     botao.textContent = texto;
     return botao;
@@ -31,12 +30,13 @@ function criarCard(item){
     card.dataset.id = item.id;
     card.dataset.categoria = item.tipo;
 
-    const titulo = createElement("h2");
+    const titulo = document.createElement("h2");
     titulo.textContent = item.titulo;
-    titulo.classList("titulo");
+    titulo.classList.add("card__titulo");
 
     const info = document.createElement("p");
-    info.textContent = `${item.local} | ${item.tipo} | ${item.vagas} vagas`;
+    const nomeTipo = NOMES_TIPOS[item.tipo] || item.tipo;
+    info.textContent = `${item.local} | ${nomeTipo} | ${item.vagas} vagas`;
 
     const textoAlternar = item.inscrito ? "Desfazer" : "Inscrever-se";
     const btnAlternar = criarBotao(textoAlternar, "alternar", "btn-alternar");
