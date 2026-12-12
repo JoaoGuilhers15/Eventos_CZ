@@ -17,10 +17,6 @@ function mostrarMensagem(texto, tipo="info"){
 // Cria um botão com data-acao
 function criarBotao(texto, acao, classe) {
     const botao = document.createElement("button");
-<<<<<<< HEAD
-=======
-    botao.type = "button";
->>>>>>> 0dcd6af31681a55321f225924772a5a144517d13
     botao.classList.add("botao", classe);
     botao.dataset.acao = acao;
     botao.textContent = texto;
@@ -36,11 +32,7 @@ function criarCard(item){
 
     const titulo = document.createElement("h2");
     titulo.textContent = item.titulo;
-<<<<<<< HEAD
     titulo.classList.add("card__titulo");
-=======
-    titulo.classList.add("titulo");
->>>>>>> 0dcd6af31681a55321f225924772a5a144517d13
 
     const info = document.createElement("p");
     const nomeTipo = NOMES_TIPOS[item.tipo] || item.tipo;
