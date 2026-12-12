@@ -1,31 +1,30 @@
 // R05 - busca, filtro e contador
 function aplicarFiltros() {
   const termoBusca = campoBusca.querySelector("input").value.trim().toLowerCase();
-  // const categoriaBusca = filtroBusca.value;  // !!! DESCOMENTAR QUANDO ADICIONAR FILTROBUSCA !!!
+  const categoriaBusca = filtroBusca.value;
   const cards = listaCards.querySelectorAll(".card-evento");
   let contador = 0;
   
   cards.forEach( (card) => {
     const titulo = card.querySelector(".titulo").textContent.trim().toLowerCase();
     const tituloMatch = titulo.includes(termoBusca);
-    // const categoriaMatch = categoriaBusca === "todos" || categoriaBusca === card.dataset.tipo;  // !!! DESCOMENTAR QUANDO ADICIONAR FILTROBUSCA !!!
+    const categoriaMatch = categoriaBusca === "todos" || categoriaBusca === card.dataset.tipo;
     
-    // const mostrar = tituloMatch && categoriaMatch;  // !!! DESCOMENTAR QUANDO ADICIONAR FILTROBUSCA !!!
-    const mostrar = tituloMatch;  // !!! TEMPORARIO, REMOVER QUANDO ADICIONAR FILTROBUSCA !!!
+    const mostrar = tituloMatch && categoriaMatch;
     card.classList.toggle("oculto", !mostrar);
     if (mostrar) { contador++; }
   });
   
-  if ( termoBusca === "" ) {
-    contador.querySelector("span").textContent = `Eventos disponíveis: ${contador}`;
+  if ( contador === 1 ) {
+    contador.querySelector("span").textContent = `${contador} evento encontrado`;
   } else {
-    contador.querySelector("span").textContent = `Eventos encontrados: ${contador}`;
+    contador.querySelector("span").textContent = `${contador} eventos encontrados`;
   }
   
 }
 
 campoBusca.addEventListener("input", aplicarFiltros);
-// filtroArea.addEventListener("change", aplicarFiltros);  // !!! DESCOMENTAR QUANDO ADICIONAR FILTROBUSCA !!!
+filtroArea.addEventListener("change", aplicarFiltros);
 
 
 
@@ -63,11 +62,3 @@ form.addEventListener("submit", (event) => {
   form.reset();
   mostrarMensagem(`Evento "${titulo}" cadastrado com sucesso!`);
 });
-
-function iniciar() {
-  aplicarPreferencias();
-  itens = carregarItens() || ITENS_INICIAIS;
-  renderizar(itens);
-  darBoasVindas();
-}
-iniciar();
