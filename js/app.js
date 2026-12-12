@@ -3,7 +3,7 @@ function aplicarFiltros() {
   const termoBusca = campoBusca.querySelector("input").value.trim().toLowerCase();
   const categoriaBusca = filtroBusca.value;
   const cards = listaCards.querySelectorAll(".card-evento");
-  let contador = 0;
+  let counter = 0;
   
   cards.forEach( (card) => {
     const titulo = card.querySelector(".titulo").textContent.trim().toLowerCase();
@@ -12,13 +12,13 @@ function aplicarFiltros() {
     
     const mostrar = tituloMatch && categoriaMatch;
     card.classList.toggle("oculto", !mostrar);
-    if (mostrar) { contador++; }
+    if (mostrar) { counter++; }
   });
   
   if ( contador === 1 ) {
-    contador.querySelector("span").textContent = `${contador} evento encontrado`;
+    contador.textContent = `${counter} evento encontrado`;
   } else {
-    contador.querySelector("span").textContent = `${contador} eventos encontrados`;
+    contador.textContent = `${counter} eventos encontrados`;
   }
   
 }

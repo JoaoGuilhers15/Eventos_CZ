@@ -18,7 +18,7 @@ function mostrarMensagem(texto, tipo="info"){
 function criarBotao(texto, acao, classe) {
     const botao = document.createElement("button");
     botao.type = "button";
-    card.classList.add("botao", classe);
+    botao.classList.add("botao", classe);
     botao.dataset.acao = acao;
     botao.textContent = texto;
     return botao;
@@ -31,9 +31,9 @@ function criarCard(item){
     card.dataset.id = item.id;
     card.dataset.categoria = item.tipo;
 
-    const titulo = createElement("h2");
+    const titulo = document.createElement("h2");
     titulo.textContent = item.titulo;
-    titulo.classList("titulo");
+    titulo.classList.add("titulo");
 
     const info = document.createElement("p");
     info.textContent = `${item.local} | ${item.tipo} | ${item.vagas} vagas`;
