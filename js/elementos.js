@@ -1,3 +1,4 @@
+const body = document.querySelector("body");
 const botaoTema = document.querySelector("#btn-tema");
 const mensagem = document.querySelector(".bora-viver");
 const form = document.querySelector("#form-cadastro");

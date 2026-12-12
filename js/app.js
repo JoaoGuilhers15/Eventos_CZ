@@ -62,3 +62,9 @@ form.addEventListener("submit", (event) => {
   form.reset();
   mostrarMensagem(`Evento "${titulo}" cadastrado com sucesso!`);
 });
+
+
+
+botaoTema.addEventListener("click", () => {
+  body.classList.toggle("tema-escuro");
+});
