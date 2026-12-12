@@ -26,6 +26,7 @@ function criarBotao(texto, acao, classe) {
 
 // Monta o card de um evento.
 function criarCard(item){
+    const card = document.createElement("article");
     card.className = "card";
     card.dataset.id = item.id;
     card.dataset.categoria = item.tipo;

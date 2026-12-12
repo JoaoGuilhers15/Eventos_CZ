@@ -24,7 +24,7 @@ function aplicarFiltros() {
 }
 
 campoBusca.addEventListener("input", aplicarFiltros);
-filtroArea.addEventListener("change", aplicarFiltros);
+filtroBusca.addEventListener("change", aplicarFiltros);
 
 
 
